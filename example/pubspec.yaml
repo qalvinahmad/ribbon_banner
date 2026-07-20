@@ -1,0 +1,19 @@
+name: curved_ribbon_banner_example
+description: Demonstrates how to use the curved_ribbon_banner package.
+
+publish_to: 'none'
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  curved_ribbon_banner:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
