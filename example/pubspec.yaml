@@ -13,7 +13,19 @@ dependencies:
     path: ../
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_lints: ^5.0.0
 
 flutter:
   uses-material-design: true
+  # Geist by Vercel, reduced to Latin letters. License: fonts/OFL.txt.
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: fonts/Geist-Regular.ttf
+        - asset: fonts/Geist-Medium.ttf
+          weight: 500
+    - family: GeistMono
+      fonts:
+        - asset: fonts/GeistMono-Regular.ttf

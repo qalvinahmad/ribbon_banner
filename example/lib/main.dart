@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:curved_ribbon_banner/curved_ribbon_banner.dart';
+
+import 'gallery.dart';
+import 'ribbon_playground.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -12,95 +14,39 @@ class ExampleApp extends StatelessWidget {
       title: 'Curved Ribbon Banner',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'Geist',
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
       ),
-      home: const ExamplePage(),
+      home: const HomePage(),
     );
   }
 }
 
-class ExamplePage extends StatelessWidget {
-  const ExamplePage({super.key});
+/// Switches between the playground and a page of ready-made examples.
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _page = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Curved Ribbon Banner'),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 24),
-        children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Default',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const CurvedRibbonBanner(
-            text: 'SELAMAT DATANG DI RUNIFY',
-            ribbonColor: Colors.indigo,
-          ),
-          const SizedBox(height: 32),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Custom Colors',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const CurvedRibbonBanner(
-            text: 'FLASH SALE 50% OFF',
-            ribbonColor: Colors.red,
-            textColor: Colors.yellow,
-          ),
-          const SizedBox(height: 32),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Large Font',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const CurvedRibbonBanner(
-            text: 'PREMIUM MEMBER',
-            ribbonColor: Colors.teal,
-            height: 80,
-            fontSize: 18,
-          ),
-          const SizedBox(height: 32),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Custom Wave',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const CurvedRibbonBanner(
-            text: 'WAVE AMPLITUDE 1.5x',
-            ribbonColor: Colors.purple,
-            waveAmplitude: 1.5,
-            waveFrequency: 1.2,
-          ),
-          const SizedBox(height: 32),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Fast Animation',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const CurvedRibbonBanner(
-            text: 'FAST ANIMATION',
-            ribbonColor: Colors.orange,
-            animationDuration: Duration(seconds: 4),
+      body: _page == 0 ? const RibbonPlayground() : const ExamplePage(),
+      bottomNavigationBar: NavigationBar(
+        height: 60,
+        selectedIndex: _page,
+        onDestinationSelected: (page) => setState(() => _page = page),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.tune), label: 'Playground'),
+          NavigationDestination(
+            icon: Icon(Icons.grid_view),
+            label: 'Examples',
           ),
         ],
       ),

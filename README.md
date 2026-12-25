@@ -72,6 +72,11 @@ const CurvedRibbonBanner(
 
 ## Example
 
+The example app has a playground: change the options, watch the widget update and
+copy the matching code.
+
+![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/ribbon_banner/main/screenshots/playground.png)
+
 ```bash
 git clone https://github.com/qalvinahmad/ribbon_banner.git
 cd ribbon_banner/example
