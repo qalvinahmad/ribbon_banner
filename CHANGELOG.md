@@ -1,6 +1,14 @@
 ## 1.1.0
 
-Works on Flutter 3.50. No changes needed in your code.
+Three new widgets, and works on Flutter 3.50. No changes needed in your code.
+
+- New: `TwistRibbon`, a satin ribbon that twists in space. It has four shapes,
+  several ribbons at once, perspective, tilt, shading and sheen, and can react
+  to a mouse, a drag or a tap.
+- New: `WaveRibbon`, a flat ribbon in an even wave.
+- New: `PathText`, text along a loop or your own path, with or without a ribbon.
+
+In `CurvedRibbonBanner`:
 
 - No longer uses `package:flutter/material.dart`, which Flutter 3.47 deprecated.
   The banner works in apps with `material_ui` and in apps without it.

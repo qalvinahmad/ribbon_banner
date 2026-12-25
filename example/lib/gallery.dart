@@ -7,16 +7,60 @@ class ExamplePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Curved Ribbon Banner'),
-      ),
+      appBar: AppBar(title: const Text('Curved Ribbon Banner')),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 24),
         children: [
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              'Default',
+              'WaveRibbon',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(height: 8),
+          const WaveRibbon(
+            texts: ['NEW IN', 'THIS WEEK'],
+            ribbonColor: Color(0xFF0F766E),
+          ),
+          const SizedBox(height: 32),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              'TwistRibbon',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(height: 8),
+          const TwistRibbon(
+            texts: ['OPEN ALL NIGHT'],
+            ribbonColor: Color(0xFFDB2777),
+          ),
+          const SizedBox(height: 32),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              'PathText on a circle',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(height: 8),
+          const PathText(
+            texts: ['ROUND AND ROUND', 'IT GOES'],
+            path: _circle,
+            height: 220,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 2,
+            textColor: Color(0xFF312E81),
+            ribbonColor: Color(0xFFC7D2FE),
+            separator: RibbonSeparator.dot,
+          ),
+          const SizedBox(height: 32),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              'CurvedRibbonBanner',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
           ),
@@ -88,3 +132,7 @@ class ExamplePage extends StatelessWidget {
     );
   }
 }
+
+Path _circle(Size size) =>
+    Path()
+      ..addOval(Rect.fromCircle(center: size.center(Offset.zero), radius: 85));

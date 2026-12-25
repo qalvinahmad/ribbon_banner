@@ -1,5 +1,5 @@
 name: curved_ribbon_banner
-description: A wavy ribbon widget for Flutter with your text running along it, a gradient fill, a soft moving shadow and a passing shine.
+description: Ribbons with moving text for Flutter, as a flat wave, a satin ribbon that twists in 3D or a banner with a shine, and text along any path.
 version: 1.1.0
 homepage: https://github.com/qalvinahmad/ribbon_banner
 repository: https://github.com/qalvinahmad/ribbon_banner
@@ -26,5 +26,7 @@ dev_dependencies:
   material_ui: ^1.4.0
 
 screenshots:
-  - description: Five ribbons from the example app
+  - description: TwistRibbon, WaveRibbon and PathText
+    path: screenshots/ribbons.png
+  - description: Ribbons with moving text for Flutter, as a flat wave, a satin ribbon that twists in 3D or a banner with a shine, and text along any path.
     path: screenshots/example.png
