@@ -1,5 +1,9 @@
-## Unreleased
+## 1.1.0
 
+Works on Flutter 3.50. No changes needed in your code.
+
+- No longer uses `package:flutter/material.dart`, which Flutter 3.47 deprecated.
+  The banner works in apps with `material_ui` and in apps without it.
 - A new `animationDuration` now takes effect on a running banner.
 - Emoji and combined characters are no longer split into broken halves.
 - Letters slide in and out at the left edge instead of popping.

@@ -21,7 +21,7 @@ Needs Flutter 3.27 or newer. No other dependencies.
 
 ```dart
 import 'package:curved_ribbon_banner/curved_ribbon_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(
       const MaterialApp(

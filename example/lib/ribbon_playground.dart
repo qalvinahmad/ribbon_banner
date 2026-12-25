@@ -1,5 +1,5 @@
 import 'package:curved_ribbon_banner/curved_ribbon_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'playground.dart';
 
@@ -11,7 +11,7 @@ class RibbonPlayground extends StatelessWidget {
   Widget build(BuildContext context) {
     return Playground(
       title: 'CurvedRibbonBanner',
-      command: 'flutter pub add curved_ribbon_banner',
+      command: 'flutter pub add curved_ribbon_banner material_ui',
       controls: (_) => const [
         TextControl('text', 'Text', 'FLASH SALE 50% OFF'),
         ColorControl('ribbon', 'Ribbon', 0xFFE53935),
@@ -40,7 +40,7 @@ class RibbonPlayground extends StatelessWidget {
       code: ribbonCode,
       app: (code) => """
 import 'package:curved_ribbon_banner/curved_ribbon_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 

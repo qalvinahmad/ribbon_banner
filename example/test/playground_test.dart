@@ -1,6 +1,6 @@
 import 'package:curved_ribbon_banner_example/main.dart';
 import 'package:curved_ribbon_banner_example/playground.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

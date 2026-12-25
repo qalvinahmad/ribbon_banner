@@ -1,7 +1,10 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+const _white = Color(0xFFFFFFFF);
+const _black = Color(0xFF000000);
 
 /// A decorative ribbon banner where [text] repeats along a gentle wave path.
 ///
@@ -15,8 +18,8 @@ import 'package:flutter/material.dart';
 /// ```dart
 /// CurvedRibbonBanner(
 ///   text: 'SALE',
-///   ribbonColor: Colors.red,
-///   textColor: Colors.white,
+///   ribbonColor: Color(0xFFE53935),
+///   textColor: Color(0xFFFFFFFF),
 /// )
 /// ```
 class CurvedRibbonBanner extends StatefulWidget {
@@ -56,7 +59,7 @@ class CurvedRibbonBanner extends StatefulWidget {
     super.key,
     required this.text,
     required this.ribbonColor,
-    this.textColor = Colors.white,
+    this.textColor = const Color(0xFFFFFFFF),
     this.height = 64,
     this.fontSize = 13,
     this.letterSpacing = 1.2,
@@ -225,7 +228,7 @@ class _CurvedRibbonPainter extends CustomPainter {
     // Animated shadow
     final shadowDy = sin(progress * 2 * pi) * 2.0;
     final shadowPaint = Paint()
-      ..color = Colors.black.withValues(alpha: 0.15)
+      ..color = _black.withValues(alpha: 0.15)
       ..style = PaintingStyle.stroke
       ..strokeWidth = ribbonThickness
       ..strokeCap = StrokeCap.round
@@ -240,9 +243,9 @@ class _CurvedRibbonPainter extends CustomPainter {
         Offset(size.width, 0),
         [
           ribbonColor,
-          Color.lerp(ribbonColor, Colors.white, 0.25)!,
+          Color.lerp(ribbonColor, _white, 0.25)!,
           ribbonColor,
-          Color.lerp(ribbonColor, Colors.white, 0.15)!,
+          Color.lerp(ribbonColor, _white, 0.15)!,
         ],
         [0.0, 0.3, 0.65, 1.0],
       )
@@ -278,7 +281,7 @@ class _CurvedRibbonPainter extends CustomPainter {
         Offset(shineX + shineWidth, 0),
         [
           const Color(0x00FFFFFF),
-          Colors.white.withValues(alpha: 0.18),
+          _white.withValues(alpha: 0.18),
           const Color(0x00FFFFFF),
         ],
         [0.0, 0.5, 1.0],
