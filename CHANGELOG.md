@@ -1,3 +1,15 @@
+## Unreleased
+
+- A new `animationDuration` now takes effect on a running banner.
+- Emoji and combined characters are no longer split into broken halves.
+- Letters slide in and out at the left edge instead of popping.
+- The text is laid out once instead of on every frame.
+- The animation stops when the platform asks for reduced motion.
+- Screen readers can read the text.
+- No more error when the widget has no size.
+- Corrected the documentation of `waveFrequency`, the repository links and the
+  minimum versions (Flutter 3.27, Dart 3.6; older versions never compiled).
+
 ## 1.0.0
 
 - Initial release.

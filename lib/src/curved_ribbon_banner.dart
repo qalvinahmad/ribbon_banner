@@ -9,8 +9,8 @@ import 'package:flutter/material.dart';
 /// - Gradient ribbon fill
 /// - Animated drop shadow
 /// - Periodic shine/shimmer sweep
-/// - Precomputed text positions for performance
-/// - Text clipping to ribbon bounds
+/// - Letters are laid out once and reused on every frame
+/// - Stops moving when the platform asks for reduced motion
 ///
 /// ```dart
 /// CurvedRibbonBanner(
@@ -41,12 +41,14 @@ class CurvedRibbonBanner extends StatefulWidget {
   /// Duration of one full animation cycle.
   final Duration animationDuration;
 
-  /// The amplitude factor of the wave (0.0 to 1.0).
-  /// Higher values create a more pronounced wave.
+  /// How far the ribbon bends. `0.0` removes the bends; values above `1.0`
+  /// can draw outside [height].
   final double waveAmplitude;
 
-  /// The frequency factor of the wave.
-  /// Higher values create more wave cycles.
+  /// Moves the two bends of the wave sideways.
+  ///
+  /// `1.0` is a regular wave. Lower values pull the bends to the left, higher
+  /// values push them to the right. The number of bends does not change.
   final double waveFrequency;
 
   /// Creates a [CurvedRibbonBanner].
@@ -69,89 +71,130 @@ class CurvedRibbonBanner extends StatefulWidget {
 
 class _CurvedRibbonBannerState extends State<CurvedRibbonBanner>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
+  late final AnimationController _controller;
+  late List<_Letter> _letters;
 
   @override
   void initState() {
     super.initState();
+    _letters = _layoutLetters();
     _controller = AnimationController(
       vsync: this,
       duration: widget.animationDuration,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _updateAnimation();
+  }
+
+  void _updateAnimation() {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
+
+  List<_Letter> _layoutLetters() {
+    final letters = <_Letter>[];
+    var distance = 0.0;
+    // Iterate over whole characters so emoji and accents stay intact.
+    for (final character in '  ${widget.text}  \u2022  '.characters) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: character,
+          style: TextStyle(
+            color: widget.textColor,
+            fontSize: widget.fontSize,
+            fontWeight: FontWeight.w700,
+            letterSpacing: widget.letterSpacing,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      letters.add(_Letter(painter: painter, distance: distance));
+      distance += painter.width;
+    }
+    return letters;
+  }
+
+  void _disposeLetters() {
+    for (final letter in _letters) {
+      letter.painter.dispose();
+    }
   }
 
   @override
   void didUpdateWidget(CurvedRibbonBanner oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.animationDuration != widget.animationDuration) {
+      // A running repeat() keeps its old period, so start it again.
       _controller.duration = widget.animationDuration;
+      if (_controller.isAnimating) _controller.repeat();
+    }
+    if (oldWidget.text != widget.text ||
+        oldWidget.textColor != widget.textColor ||
+        oldWidget.fontSize != widget.fontSize ||
+        oldWidget.letterSpacing != widget.letterSpacing) {
+      _disposeLetters();
+      _letters = _layoutLetters();
     }
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _disposeLetters();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: widget.height,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return CustomPaint(
-            painter: _CurvedRibbonPainter(
-              text: widget.text,
-              ribbonColor: widget.ribbonColor,
-              textColor: widget.textColor,
-              fontSize: widget.fontSize,
-              letterSpacing: widget.letterSpacing,
-              progress: _controller.value,
-              waveAmplitude: widget.waveAmplitude,
-              waveFrequency: widget.waveFrequency,
-            ),
-          );
-        },
+    return Semantics(
+      label: widget.text,
+      child: SizedBox(
+        width: double.infinity,
+        height: widget.height,
+        child: CustomPaint(
+          painter: _CurvedRibbonPainter(
+            letters: _letters,
+            ribbonColor: widget.ribbonColor,
+            animation: _controller,
+            waveAmplitude: widget.waveAmplitude,
+            waveFrequency: widget.waveFrequency,
+          ),
+        ),
       ),
     );
   }
 }
 
-class _TextMetrics {
+class _Letter {
   final TextPainter painter;
-  final double width;
+
+  /// Distance from the start of the repeated text.
   final double distance;
 
-  _TextMetrics({
-    required this.painter,
-    required this.width,
-    required this.distance,
-  });
+  const _Letter({required this.painter, required this.distance});
 }
 
 class _CurvedRibbonPainter extends CustomPainter {
-  final String text;
+  final List<_Letter> letters;
   final Color ribbonColor;
-  final Color textColor;
-  final double fontSize;
-  final double letterSpacing;
-  final double progress;
+  final Animation<double> animation;
   final double waveAmplitude;
   final double waveFrequency;
 
   _CurvedRibbonPainter({
-    required this.text,
+    required this.letters,
     required this.ribbonColor,
-    required this.textColor,
-    required this.fontSize,
-    required this.letterSpacing,
-    required this.progress,
+    required this.animation,
     required this.waveAmplitude,
     required this.waveFrequency,
-  });
+  }) : super(repaint: animation);
 
   Path _wavePath(Size size) {
     final amplitude = size.height * 0.4 * waveAmplitude;
@@ -174,10 +217,10 @@ class _CurvedRibbonPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final progress = animation.value;
     final path = _wavePath(size);
     final ribbonThickness = size.height * 0.42;
-    final metrics = path.computeMetrics().first;
-    final pathLength = metrics.length;
 
     // Animated shadow
     final shadowDy = sin(progress * 2 * pi) * 2.0;
@@ -210,13 +253,18 @@ class _CurvedRibbonPainter extends CustomPainter {
     canvas.drawPath(path, ribbonPaint);
 
     // Shine sweep overlay
-    _drawShineOverlay(canvas, path, size);
+    _drawShineOverlay(canvas, path, size, progress);
 
     // Text along path
-    _drawTextAlongPath(canvas, path, pathLength, metrics);
+    _drawTextAlongPath(canvas, path.computeMetrics().first, size, progress);
   }
 
-  void _drawShineOverlay(Canvas canvas, Path path, Size size) {
+  void _drawShineOverlay(
+    Canvas canvas,
+    Path path,
+    Size size,
+    double progress,
+  ) {
     final shineProgress = (progress * 4) % 1.0;
     if (shineProgress > 0.6) return;
 
@@ -229,9 +277,9 @@ class _CurvedRibbonPainter extends CustomPainter {
         Offset(shineX - shineWidth, 0),
         Offset(shineX + shineWidth, 0),
         [
-          Colors.transparent,
+          Color(0x00FFFFFF),
           Colors.white.withValues(alpha: 0.18),
-          Colors.transparent,
+          Color(0x00FFFFFF),
         ],
         [0.0, 0.5, 1.0],
       )
@@ -243,68 +291,42 @@ class _CurvedRibbonPainter extends CustomPainter {
 
   void _drawTextAlongPath(
     Canvas canvas,
-    Path path,
-    double pathLength,
-    ui.PathMetric pathMetric,
+    ui.PathMetric path,
+    Size size,
+    double progress,
   ) {
-    final segment = '  $text  \u2022  ';
+    final textWidth = letters.last.distance + letters.last.painter.width;
+    if (textWidth <= 0) return;
 
-    final List<_TextMetrics> textMetrics = [];
-    double singleSegmentWidth = 0;
+    // Letters slide in and out at the sides instead of popping.
+    canvas.save();
+    canvas.clipRect(
+      Rect.fromLTRB(0, -size.height, size.width, size.height * 2),
+    );
+    for (var start = -progress * textWidth;
+        start < path.length;
+        start += textWidth) {
+      for (final letter in letters) {
+        final offset = start + letter.distance;
+        if (offset <= -letter.painter.width || offset > path.length) continue;
 
-    for (final char in segment.split('')) {
-      final painter = TextPainter(
-        text: TextSpan(
-          text: char,
-          style: TextStyle(
-            color: textColor,
-            fontSize: fontSize,
-            fontWeight: FontWeight.w700,
-            letterSpacing: letterSpacing,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-
-      textMetrics.add(_TextMetrics(
-        painter: painter,
-        width: painter.width,
-        distance: singleSegmentWidth,
-      ));
-      singleSegmentWidth += painter.width;
-    }
-
-    if (singleSegmentWidth == 0) return;
-
-    final shift = progress * singleSegmentWidth;
-    double currentSegmentStart = -shift;
-
-    while (currentSegmentStart < pathLength) {
-      for (final m in textMetrics) {
-        final d = currentSegmentStart + m.distance;
-
-        if (d >= 0 && d <= pathLength) {
-          final tangent = pathMetric.getTangentForOffset(d);
-          if (tangent != null) {
-            canvas.save();
-            canvas.translate(tangent.position.dx, tangent.position.dy);
-            m.painter.paint(canvas, Offset(0, -m.painter.height / 2));
-            canvas.restore();
-          }
-        }
+        final tangent = path.getTangentForOffset(offset < 0 ? 0 : offset);
+        if (tangent == null) continue;
+        var position = tangent.position;
+        if (offset < 0) position += tangent.vector * offset;
+        letter.painter.paint(
+          canvas,
+          position.translate(0, -letter.painter.height / 2),
+        );
       }
-      currentSegmentStart += singleSegmentWidth;
     }
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _CurvedRibbonPainter oldDelegate) {
-    return oldDelegate.text != text ||
+    return oldDelegate.letters != letters ||
         oldDelegate.ribbonColor != ribbonColor ||
-        oldDelegate.textColor != textColor ||
-        oldDelegate.fontSize != fontSize ||
-        oldDelegate.letterSpacing != letterSpacing ||
-        oldDelegate.progress != progress ||
         oldDelegate.waveAmplitude != waveAmplitude ||
         oldDelegate.waveFrequency != waveFrequency;
   }

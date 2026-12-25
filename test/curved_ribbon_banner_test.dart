@@ -83,5 +83,62 @@ void main() {
 
       expect(find.byType(CurvedRibbonBanner), findsOneWidget);
     });
+
+    Widget app(Widget banner, {bool still = false}) => MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: still),
+            child: Scaffold(body: Center(child: banner)),
+          ),
+        );
+
+    Animation<double> animation(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(
+          find.descendant(
+            of: find.byType(CurvedRibbonBanner),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .map((paint) => (paint.painter as dynamic).animation)
+        .single as Animation<double>;
+
+    testWidgets('uses a new animationDuration right away', (tester) async {
+      Widget banner(int seconds) => app(CurvedRibbonBanner(
+            text: 'SPEED',
+            ribbonColor: Colors.red,
+            animationDuration: Duration(seconds: seconds),
+          ));
+      await tester.pumpWidget(banner(100));
+      await tester.pumpWidget(banner(10));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 5));
+      expect(animation(tester).value, closeTo(0.5, 0.02));
+    });
+
+    testWidgets('stands still when animations are disabled', (tester) async {
+      await tester.pumpWidget(app(
+        const CurvedRibbonBanner(text: 'STILL', ribbonColor: Colors.red),
+        still: true,
+      ));
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('announces the text', (tester) async {
+      await tester.pumpWidget(app(
+        const CurvedRibbonBanner(text: 'SALE', ribbonColor: Colors.red),
+      ));
+      expect(find.bySemanticsLabel('SALE'), findsOneWidget);
+    });
+
+    testWidgets('paints emoji, empty text and zero size', (tester) async {
+      for (final banner in const [
+        CurvedRibbonBanner(text: 'SALE \u{1F389}', ribbonColor: Colors.red),
+        CurvedRibbonBanner(text: '', ribbonColor: Colors.red),
+        CurvedRibbonBanner(text: 'X', ribbonColor: Colors.red, height: 0),
+      ]) {
+        await tester.pumpWidget(app(banner));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+      }
+    });
   });
 }

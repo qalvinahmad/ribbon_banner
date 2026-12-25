@@ -1,91 +1,84 @@
 # curved_ribbon_banner
 
-A decorative Flutter widget that displays repeating text along a curved wave path with gradient fill, animated drop shadow, and shimmer effects.
+A Flutter widget that draws a wavy ribbon with your text running along it. The
+ribbon has a gradient, a soft moving shadow and a passing shine.
 
-## Features
+![Five ribbons from the example app](https://raw.githubusercontent.com/qalvinahmad/ribbon_banner/main/screenshots/example.png)
 
-- Repeating text along a curved wave path
-- Gradient ribbon fill with smooth color transitions
-- Animated drop shadow
-- Periodic shimmer/shine sweep for a premium feel
-- Configurable wave shape, animation speed, and text styling
-- Precomputed text positions for better performance
+The package is called `curved_ribbon_banner`; this repository is `ribbon_banner`.
 
-## Installation
-
-Add to your `pubspec.yaml`:
-
-```yaml
-dependencies:
-  curved_ribbon_banner: ^1.0.0
-```
-
-Then run:
+## Install
 
 ```bash
-flutter pub get
+flutter pub add curved_ribbon_banner
 ```
 
-## Usage
+Needs Flutter 3.27 or newer. No other dependencies.
+
+## Use
 
 ```dart
 import 'package:curved_ribbon_banner/curved_ribbon_banner.dart';
+import 'package:flutter/material.dart';
 
-// Basic usage
-CurvedRibbonBanner(
-  text: 'SELAMAT DATANG',
-  ribbonColor: Colors.indigo,
-)
+void main() => runApp(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: CurvedRibbonBanner(
+              text: 'FLASH SALE 50% OFF',
+              ribbonColor: Colors.red,
+              textColor: Colors.yellow,
+            ),
+          ),
+        ),
+      ),
+    );
+```
 
-// Custom colors
-CurvedRibbonBanner(
-  text: 'FLASH SALE 50% OFF',
-  ribbonColor: Colors.red,
-  textColor: Colors.yellow,
-)
+The ribbon fills the available width.
 
-// Custom size and font
-CurvedRibbonBanner(
+```dart
+const CurvedRibbonBanner(
   text: 'PREMIUM MEMBER',
   ribbonColor: Colors.teal,
   height: 80,
   fontSize: 18,
-)
-
-// Custom wave shape
-CurvedRibbonBanner(
-  text: 'CUSTOM WAVE',
-  ribbonColor: Colors.purple,
-  waveAmplitude: 1.5,
-  waveFrequency: 1.2,
-)
-
-// Fast animation
-CurvedRibbonBanner(
-  text: 'FAST',
-  ribbonColor: Colors.orange,
   animationDuration: Duration(seconds: 4),
 )
 ```
 
-## Properties
+## Options
 
-| Property | Type | Default | Description |
+| Option | Type | Default | Meaning |
 |---|---|---|---|
-| `text` | `String` | **required** | Text that repeats along the wave path |
-| `ribbonColor` | `Color` | **required** | Fill color of the ribbon |
-| `textColor` | `Color` | `Colors.white` | Color of the repeating text |
-| `height` | `double` | `64` | Height of the widget |
-| `fontSize` | `double` | `13` | Font size of the text |
-| `letterSpacing` | `double` | `1.2` | Spacing between characters |
-| `animationDuration` | `Duration` | `12s` | Duration of one full animation cycle |
-| `waveAmplitude` | `double` | `1.0` | Amplitude factor of the wave (0.0 - 1.0+) |
-| `waveFrequency` | `double` | `1.0` | Frequency factor of the wave |
+| `text` | `String` | required | Text repeated along the ribbon |
+| `ribbonColor` | `Color` | required | Base color of the ribbon |
+| `textColor` | `Color` | white | Text color |
+| `height` | `double` | `64` | Height of the widget. The ribbon is 42% of it. |
+| `fontSize` | `double` | `13` | Text size |
+| `letterSpacing` | `double` | `1.2` | Space between letters |
+| `animationDuration` | `Duration` | 12 s | Time in which the text moves by one repeat |
+| `waveAmplitude` | `double` | `1.0` | How far the ribbon bends. Above `1.0` it can draw outside `height`. |
+| `waveFrequency` | `double` | `1.0` | Moves the two bends left (below 1) or right (above 1). It does not add bends. |
+
+## Good to know
+
+- The animation runs as long as the widget is visible. It stops when the
+  platform asks for reduced motion.
+- Screen readers read `text` once.
+- Letters follow the wave but stay upright. Each character is drawn on its own,
+  so joined scripts such as Arabic are not supported.
 
 ## Example
 
-See the [example](example/) directory for a complete demo app.
+```bash
+git clone https://github.com/qalvinahmad/ribbon_banner.git
+cd ribbon_banner/example
+flutter create --platforms web .
+flutter run -d chrome
+```
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT, see [LICENSE](LICENSE).

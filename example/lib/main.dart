@@ -9,7 +9,8 @@ class ExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Curved Ribbon Banner Example',
+      title: 'Curved Ribbon Banner',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
@@ -43,7 +44,6 @@ class ExamplePage extends StatelessWidget {
             text: 'SELAMAT DATANG DI RUNIFY',
             ribbonColor: Colors.indigo,
           ),
-
           const SizedBox(height: 32),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -58,7 +58,6 @@ class ExamplePage extends StatelessWidget {
             ribbonColor: Colors.red,
             textColor: Colors.yellow,
           ),
-
           const SizedBox(height: 32),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -74,7 +73,6 @@ class ExamplePage extends StatelessWidget {
             height: 80,
             fontSize: 18,
           ),
-
           const SizedBox(height: 32),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -90,7 +88,6 @@ class ExamplePage extends StatelessWidget {
             waveAmplitude: 1.5,
             waveFrequency: 1.2,
           ),
-
           const SizedBox(height: 32),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
