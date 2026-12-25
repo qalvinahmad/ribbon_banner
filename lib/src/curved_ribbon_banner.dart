@@ -277,9 +277,9 @@ class _CurvedRibbonPainter extends CustomPainter {
         Offset(shineX - shineWidth, 0),
         Offset(shineX + shineWidth, 0),
         [
-          Color(0x00FFFFFF),
+          const Color(0x00FFFFFF),
           Colors.white.withValues(alpha: 0.18),
-          Color(0x00FFFFFF),
+          const Color(0x00FFFFFF),
         ],
         [0.0, 0.5, 1.0],
       )
