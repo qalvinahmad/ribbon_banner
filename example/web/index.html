@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Change a wavy Flutter ribbon banner live and copy the code.">
+  <meta property="og:title" content="curved_ribbon_banner playground">
+  <meta property="og:description" content="Change a wavy Flutter ribbon banner live and copy the code.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/qalvinahmad/ribbon_banner/main/screenshots/playground.png">
+  <title>curved_ribbon_banner playground</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0b0b; color: #a1a1aa; font: 15px/1.5 system-ui, sans-serif; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; }
+  </style>
+</head>
+<body>
+  <p id="loading" role="status">Loading the playground…</p>
+  <script>
+    addEventListener('flutter-first-frame', () => document.getElementById('loading').remove());
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

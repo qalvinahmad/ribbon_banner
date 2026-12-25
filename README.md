@@ -3,6 +3,8 @@
 A Flutter widget that draws a wavy ribbon with your text running along it. The
 ribbon has a gradient, a soft moving shadow and a passing shine.
 
+**[Try it in your browser](https://qalvinahmad.github.io/ribbon_banner/)**: change the options and copy the code.
+
 ![Five ribbons from the example app](https://raw.githubusercontent.com/qalvinahmad/ribbon_banner/main/screenshots/example.png)
 
 The package is called `curved_ribbon_banner`; this repository is `ribbon_banner`.
@@ -75,12 +77,11 @@ const CurvedRibbonBanner(
 The example app has a playground: change the options, watch the widget update and
 copy the matching code.
 
-![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/ribbon_banner/main/screenshots/playground.png)
+[![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/ribbon_banner/main/screenshots/playground.png)](https://qalvinahmad.github.io/ribbon_banner/)
 
 ```bash
 git clone https://github.com/qalvinahmad/ribbon_banner.git
 cd ribbon_banner/example
-flutter create --platforms web .
 flutter run -d chrome
 ```
 

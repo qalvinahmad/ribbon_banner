@@ -10,6 +10,7 @@
 - Corrected the documentation of `waveFrequency`, the repository links and the
   minimum versions (Flutter 3.27, Dart 3.6; older versions never compiled).
 - Example: a playground with a live preview, controls and code to copy.
+  It also runs online, see the README.
 
 ## 1.0.0
 
